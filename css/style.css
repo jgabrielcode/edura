@@ -239,3 +239,45 @@
   @media (max-width: 480px) {
     .row, .social { grid-template-columns: 1fr; }
   }
+
+  .btn-primary {
+    transition: background 0.3s ease, color 0.3s ease;
+}
+.btn-primary:disabled {
+    cursor: default;
+}
+.btn-primary.loading {
+    opacity: 0.8;
+}
+.btn-primary.sucesso {
+    background: #1f9d55;
+    color: #ffffff;
+}
+.btn-primary.erro {
+    background: #e8351e;
+    color: #ffffff;
+}
+
+/* Alternar entre cadastro e login */
+[hidden] { display: none !important; }
+
+.esqueci {
+    justify-self: stretch;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-underline-offset: 3px;
+}
+
+#view-login{
+  width: 100%; max-width: 460px;
+}
+
+#view-login h2{
+  font-family: var(--font-display);
+    font-size: 32px; line-height: 1.1; letter-spacing: -0.01em;
+    margin: 0 0 8px;
+}
+
+#view-login .sub { margin: 0 0 28px; color: var(--muted); }
+#view-login .sub a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }

@@ -103,7 +103,66 @@ CELULAR.addEventListener("input", ()=>{
 })
 
 //Campo de envio do form
-FORM.addEventListener("submit",(e) =>{
+// Texto original do botão, guardado uma vez para poder restaurar
+const TEXTO_BOTAO = BTN_PRIMARY.textContent;
+
+const restaurarBotao = () => {
+    BTN_PRIMARY.disabled = false;
+    BTN_PRIMARY.classList.remove("loading", "erro");
+    BTN_PRIMARY.textContent = TEXTO_BOTAO;
+};
+
+const mostrarErroBotao = () => {
+    BTN_PRIMARY.classList.remove("loading");
+    BTN_PRIMARY.classList.add("erro");
+    BTN_PRIMARY.textContent = "Não foi possível cadastrar";
+    setTimeout(restaurarBotao, 2000);
+};
+
+// Campo de envio do form
+FORM.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (validarSenhas(SENHA.value, CONF_SENHA.value) == false) {
+        alert("Formulario invalido revise os campos");
+        return;
+    }
+
+    if (validarTelefone(CELULAR.value) == false) {
+        alert("Formulario invalido revise os campos");
+        return;
+    }
+
+    // Estado "cadastrando": trava o botão (evita clique duplo)
+    BTN_PRIMARY.disabled = true;
+    BTN_PRIMARY.classList.add("loading");
+    BTN_PRIMARY.textContent = "Cadastrando...";
+
+    const dados = new FormData(FORM);
+
+    try {
+        const resposta = await fetch("./database/salvar.php", {
+            method: "POST",
+            body: dados
+        });
+        const resultado = await resposta.json();
+
+        if (resultado.ok) {
+            BTN_PRIMARY.classList.remove("loading");
+            BTN_PRIMARY.classList.add("sucesso");
+            BTN_PRIMARY.textContent = "Cadastrado!";
+            setTimeout(() => {
+                window.location.href = "home.html";
+            }, 1200);
+        } else {
+            mostrarErroBotao();
+        }
+    } catch (erro) {
+        mostrarErroBotao();
+    }
+});
+/*FORM.addEventListener("submit",async (e) =>{
+    e.preventDefault()
 
     if(validarSenhas(SENHA.value,CONF_SENHA.value) == false){
         e.preventDefault()
@@ -116,7 +175,22 @@ FORM.addEventListener("submit",(e) =>{
         alert("Formulario invalido revise os campos")
     }
 
-})
+    const dados = new FormData(FORM);        // 2. monta o pacote lendo os "name"
+
+    try {
+        const resposta = await fetch("./database/salvar.php", {   // 3. o JS entrega
+            method: "POST",
+            body: dados
+        });
+        const resultado = await resposta.json();          // 4. lê a resposta
+        window.location.href = "home.html";
+    } catch (erro) {
+        console.log("Falha de rede");
+    }
+
+}) */
+
+
 
 const btn_eyes = document.querySelectorAll(".eye");
 
@@ -140,4 +214,28 @@ btn_eyes.forEach((btn) => {
             btn.setAttribute("aria-label", "Mostrar senha");
         }
     });
+});
+
+// Alternar entre cadastro e login pelo hash da URL
+const VIEW_CADASTRO = document.querySelector("#view-cadastro");
+const VIEW_LOGIN = document.querySelector("#view-login");
+
+const aplicarHash = () => {
+    const login = location.hash === "#entrar";
+    VIEW_LOGIN.hidden = !login;
+    VIEW_CADASTRO.hidden = login;
+};
+
+window.addEventListener("hashchange", () => {
+    aplicarHash();
+    const primeiro = location.hash === "#entrar" ? "#login-email" : "#nome";
+    document.querySelector(primeiro).focus();
+});
+aplicarHash();
+
+// PROVISÓRIO: o login ainda não tem login.php.
+// Sem isso, o envio mandaria e-mail e senha para a URL da página.
+document.querySelector("#form-login").addEventListener("submit", (e) => {
+    e.preventDefault();
+    alert("Login ainda não conectado ao servidor.");
 });

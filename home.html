@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Início | EDURA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/home.css">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="side">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="#3a2a00" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/>
+        </svg>
+      </span>
+      EDURA
+    </div>
+
+    <nav class="nav" aria-label="Principal">
+      <a class="on" href="#" aria-current="page"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></i>Início</a>
+      <a href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4zM9 4v9l2-1.5 2 1.5V4"/></svg></i>Grade curricular</a>
+      <a href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Histórico</a>
+      <a href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>Meu perfil</a>
+    </nav>
+
+    <div class="me">
+      <span class="avatar" aria-hidden="true">BL</span>
+      <div class="me-info">
+        <strong>Aluno</strong>
+        <small>aluno@email.com</small>
+      </div>
+      <a class="out" href="index.html" aria-label="Sair"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg></i></a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="top">
+      <h1>Olá, Aluno</h1>
+      <p>Sua conta está pronta. Veja o que acontece hoje.</p>
+    </header>
+
+    <section class="next" aria-labelledby="next-title">
+      <div class="next-text">
+        <p class="next-sub">Próxima aula</p>
+        <h2 id="next-title">Banco de Dados</h2>
+        <p>Hoje, às 19h, sala 204</p>
+        <a class="btn" href="#">Ver detalhes</a>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section aria-labelledby="grade-title">
+        <h2 id="grade-title">Grade curricular</h2>
+        <ul class="rows">
+          <li>
+            <div class="row-info"><strong>Desenvolvimento Web</strong><small>Prof. Silva, 60 h</small></div>
+            <div class="progress"><div class="bar"><span style="width:72%"></span></div><b>72%</b></div>
+          </li>
+          <li>
+            <div class="row-info"><strong>Banco de Dados</strong><small>Prof. Costa, 60 h</small></div>
+            <div class="progress"><div class="bar"><span style="width:55%"></span></div><b>55%</b></div>
+          </li>
+          <li>
+            <div class="row-info"><strong>Algoritmos</strong><small>Prof. Lima, 80 h</small></div>
+            <div class="progress"><div class="bar"><span style="width:90%"></span></div><b>90%</b></div>
+          </li>
+          <li>
+            <div class="row-info"><strong>Engenharia de Software</strong><small>Prof. Souza, 60 h</small></div>
+            <div class="progress"><div class="bar"><span style="width:30%"></span></div><b>30%</b></div>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="avisos-title">
+        <h2 id="avisos-title">Avisos</h2>
+        <ul class="notes">
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></i><div><strong>Entrega do trabalho final</strong><small>Desenvolvimento Web, sexta-feira</small></div></li>
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></i><div><strong>Novo material disponível</strong><small>Banco de Dados, aula 8</small></div></li>
+          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6L7 10H4zM18 9a4 4 0 0 1 0 6"/></svg></i><div><strong>Calendário de provas publicado</strong><small>Secretaria acadêmica</small></div></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+</div>
+</body>
+</html>
