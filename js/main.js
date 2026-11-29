@@ -9,7 +9,9 @@ const BTN_PRIMARY = document.querySelector(".btn-primary")
 const MESSAGE = document.querySelector("#msg-error")
 const list = document.querySelectorAll(".bars span")
 
-const validarSenhas = (senha,confSenha) => {
+
+//Validador da Forca da senha
+const passStrength = (senha) => {
 
         list.forEach((barra) => {
             barra.classList.remove("on");
@@ -29,26 +31,28 @@ const validarSenhas = (senha,confSenha) => {
         // 123@f
 
         for(caracteres of senha){
-        if(numeros.includes(caracteres)){temNumero = true}
-        if(sym.includes(caracteres)){temSym = true}
-        if(upper.includes(caracteres)){temUpper = true}
-        if(lower.includes(caracteres)){temLower = true}
+            if(numeros.includes(caracteres)){temNumero = true}
+            if(sym.includes(caracteres)){temSym = true}
+            if(upper.includes(caracteres)){temUpper = true}
+            if(lower.includes(caracteres)){temLower = true}
 
         }
 
-        if(temNumero){points++}
-        if(temSym){points++}
-        if(temUpper){points++}
-        if(temLower){points++}
+            if(temNumero){points++}
+            if(temSym){points++}
+            if(temUpper){points++}
+            if(temLower){points++}
 
-        //fazer um loop para diminuir a qauntidade de linhaas do list 
-    for(let i = 0; i < points; i++){
+
+        //Loop que altera a class do bars conforme os dados sao confirmados
+        for(let i = 0; i < points; i++){
         
-        list[i].classList.add("on")
-        list[i].classList.remove("off")
-    }
-
-       
+            list[i].classList.add("on")
+            list[i].classList.remove("off")
+        }
+}
+//Validador da senha e confirmacao de senha
+const validarSenhas = (senha,confSenha) => {
 
     if(senha.length < 8){
         MESSAGE.style.color = "#e8351e";
@@ -67,7 +71,7 @@ const validarSenhas = (senha,confSenha) => {
         return true
     
 }
-
+//validador numero de telefone
 const validarTelefone = (numero) => {
 
     const regexTelefone = /^[1-9]{2}9?[0-9]{4}[0-9]{4}$/; 
@@ -80,31 +84,60 @@ const validarTelefone = (numero) => {
         return false;
     }
 
-    MESSAGE.style.color = "#5be81e";
-    MESSAGE.innerHTML = " Tudo certo!"
-    return true;
+        MESSAGE.style.color = "#5be81e";
+        MESSAGE.innerHTML = " Tudo certo!"
+        return true;
 }
 
-
-CONF_SENHA.addEventListener("input", () => {
-     validarSenhas(SENHA.value,CONF_SENHA.value)
-
+//Observador campo senha
+SENHA.addEventListener("input", () =>{
+    passStrength(SENHA.value)
 })
-
+//Observador campo de confirmacao de senha
+CONF_SENHA.addEventListener("input", () => {
+    validarSenhas(SENHA.value,CONF_SENHA.value)
+})
+//Observador campo de telefone
 CELULAR.addEventListener("input", ()=>{
     validarTelefone(CELULAR.value)
 })
 
+//Campo de envio do form
 FORM.addEventListener("submit",(e) =>{
 
     if(validarSenhas(SENHA.value,CONF_SENHA.value) == false){
         e.preventDefault()
-        alert("nao enviado")
+        alert("Formulario invalido revise os campos")
+        return
     }
 
-    if(validarTelefone(CELULAR.VALUE) == false){
+    if(validarTelefone(CELULAR.value) == false){
         e.preventDefault()
-        alert("nao enviado")
+        alert("Formulario invalido revise os campos")
     }
 
 })
+
+const btn_eyes = document.querySelectorAll(".eye");
+
+// Guardamos os dois estados do desenho do SVG
+const iconeOlhoAberto = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const iconeOlhoFechado = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+
+// 2. Passa por cada botão aplicando o evento de clique
+btn_eyes.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        // Encontra o input que está logo antes deste botão específico no HTML
+        const input_relacionado = btn.previousElementSibling;
+
+        if (input_relacionado.type === "password") {
+            input_relacionado.type = "text";
+            btn.innerHTML = iconeOlhoFechado;
+            btn.setAttribute("aria-label", "Esconder senha");
+        } else {
+            input_relacionado.type = "password";
+            btn.innerHTML = iconeOlhoAberto;
+            btn.setAttribute("aria-label", "Mostrar senha");
+        }
+    });
+});
