@@ -152,7 +152,7 @@ FORM.addEventListener("submit", async (e) => {
             BTN_PRIMARY.classList.add("sucesso");
             BTN_PRIMARY.textContent = "Cadastrado!";
             setTimeout(() => {
-                window.location.href = "home.html";
+                window.location.href = "./home.html";
             }, 1200);
         } else {
             mostrarErroBotao();
@@ -161,47 +161,17 @@ FORM.addEventListener("submit", async (e) => {
         mostrarErroBotao();
     }
 });
-/*FORM.addEventListener("submit",async (e) =>{
-    e.preventDefault()
-
-    if(validarSenhas(SENHA.value,CONF_SENHA.value) == false){
-        e.preventDefault()
-        alert("Formulario invalido revise os campos")
-        return
-    }
-
-    if(validarTelefone(CELULAR.value) == false){
-        e.preventDefault()
-        alert("Formulario invalido revise os campos")
-    }
-
-    const dados = new FormData(FORM);        // 2. monta o pacote lendo os "name"
-
-    try {
-        const resposta = await fetch("./database/salvar.php", {   // 3. o JS entrega
-            method: "POST",
-            body: dados
-        });
-        const resultado = await resposta.json();          // 4. lê a resposta
-        window.location.href = "home.html";
-    } catch (erro) {
-        console.log("Falha de rede");
-    }
-
-}) */
-
-
 
 const btn_eyes = document.querySelectorAll(".eye");
 
-// Guardamos os dois estados do desenho do SVG
+
 const iconeOlhoAberto = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 const iconeOlhoFechado = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l22 22M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 
-// 2. Passa por cada botão aplicando o evento de clique
+
 btn_eyes.forEach((btn) => {
     btn.addEventListener('click', () => {
-        // Encontra o input que está logo antes deste botão específico no HTML
+        
         const input_relacionado = btn.previousElementSibling;
 
         if (input_relacionado.type === "password") {
@@ -216,7 +186,6 @@ btn_eyes.forEach((btn) => {
     });
 });
 
-// Alternar entre cadastro e login pelo hash da URL
 const VIEW_CADASTRO = document.querySelector("#view-cadastro");
 const VIEW_LOGIN = document.querySelector("#view-login");
 
