@@ -7,87 +7,366 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./css/home.css">
+<style>
+@charset "UTF-8";
+:root {
+  --panel: #0f3d3a;
+  --panel-2: #14504b;
+  --accent: #f2b134;
+  --accent-ink: #3a2a00;
+  --bg: #f3f6f2;
+  --surface: #ffffff;
+  --ink: #14211f;
+  --muted: #5c6b68;
+  --line: #d5dedb;
+  --focus: #14504b;
+  --font-display: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1816;
+    --surface: #11231f;
+    --ink: #eaf1ef;
+    --muted: #9fb0ac;
+    --line: #27403b;
+    --focus: #f2b134;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+a:focus-visible, button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--focus) 45%, transparent);
+  outline-offset: 2px;
+}
+
+/* ---------- Barra do topo ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px clamp(20px, 5vw, 64px);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 22px;
+}
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--accent);
+  display: grid; place-items: center;
+}
+.menu { display: flex; gap: 4px; }
+.menu a {
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+.menu a:hover { color: var(--ink); }
+.menu a.on {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.me { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.me-name { font-weight: 500; font-size: 15px; }
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  display: grid; place-items: center;
+  font-weight: 600; font-size: 14px;
+}
+.out { font-size: 18px; color: var(--muted); text-decoration: none; padding: 6px; }
+.out:hover { color: var(--ink); }
+
+/* ---------- Conteúdo ---------- */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px clamp(20px, 5vw, 64px) 64px;
+}
+
+/* Destaque */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+  color: #eaf5f2;
+  border-radius: 20px;
+  padding: clamp(28px, 5vw, 56px);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::before { width: 420px; height: 420px; right: -120px; bottom: -220px; background: var(--panel-2); }
+.hero::after  { width: 200px; height: 200px; right: 40px; bottom: -90px; background: var(--accent); }
+.hero-text { position: relative; z-index: 1; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.5vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  max-width: 16ch;
+}
+.hero p { margin: 0; color: #bfd8d3; max-width: 40ch; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 46px; padding: 0 22px; margin-top: 24px;
+  border-radius: 12px;
+  background: var(--accent); color: var(--accent-ink);
+  font: 700 15px var(--font-display);
+  text-decoration: none;
+  box-shadow: 0 2px 0 rgba(58,42,0,.25);
+}
+.btn:hover { filter: brightness(1.05); }
+.btn.sm { height: 38px; padding: 0 14px; margin-top: 0; font-size: 14px; border-radius: 10px; }
+
+/* Cabeçalho da biblioteca e filtros */
+.head {
+  display: flex; justify-content: space-between; align-items: end;
+  flex-wrap: wrap; gap: 16px;
+  margin: 48px 0 20px;
+}
+.head h2 { font-family: var(--font-display); font-size: 28px; margin: 0; letter-spacing: -0.01em; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 14px var(--font-body);
+  cursor: pointer;
+}
+.chip:hover { border-color: #a9b9b5; }
+.chip[aria-pressed="true"] { background: var(--panel); color: #ffffff; border-color: var(--panel); }
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+.book {
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  padding: 18px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  text-decoration: none;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  width: 120px; height: 120px; border-radius: 50%;
+  right: -34px; bottom: -44px;
+  background: rgba(255,255,255,.09);
+}
+.cover strong {
+  position: relative; z-index: 1;
+  font-family: var(--font-display);
+  font-size: 22px; line-height: 1.1; letter-spacing: -0.01em;
+  max-width: 14ch;
+}
+.tag {
+  position: relative; z-index: 1;
+  align-self: flex-start;
+  font-size: 12px; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.16);
+}
+.c1 { background: var(--panel);   color: #eaf5f2; }
+.c2 { background: var(--accent);  color: var(--accent-ink); }
+.c2::after { background: rgba(58,42,0,.1); }
+.c2 .tag { background: rgba(58,42,0,.12); }
+.c3 { background: var(--panel-2); color: #eaf5f2; }
+
+.info { padding: 16px 16px 8px; display: grid; gap: 6px; flex: 1; align-content: start; }
+.info h3 { font-family: var(--font-display); font-size: 18px; line-height: 1.2; margin: 0; }
+.info p { margin: 0; color: var(--muted); font-size: 14px; }
+.foot {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px 16px;
+}
+.price { font-weight: 600; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 720px) {
+  .topbar { flex-wrap: wrap; gap: 12px 16px; }
+  .menu { order: 3; width: 100%; overflow-x: auto; }
+  .menu a { white-space: nowrap; }
+  .me-name { display: none; }
+}
+
+:root[data-theme="dark"] { --bg:#0b1816; --surface:#11231f; --ink:#eaf1ef; --muted:#9fb0ac; --line:#27403b; --focus:#f2b134; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.out svg { width: 18px; height: 18px; display: block; }
+.btn svg { width: 16px; height: 16px; }
+
+</style>
 </head>
 <body>
-<div class="layout">
 
-  <aside class="side">
-    <div class="brand">
-      <span class="brand-mark">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="#3a2a00" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/>
-        </svg>
-      </span>
-      EDURA
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" stroke="#3a2a00" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/>
+      </svg>
+    </span>
+    EDURA
+  </div>
+
+  <nav class="menu" aria-label="Principal">
+    <a class="on" href="#" aria-current="page">Início</a>
+    <a href="#">Ebooks</a>
+    <a href="#">Cursos</a>
+    <a href="#">Blog</a>
+  </nav>
+
+  <div class="me">
+    <span class="avatar" aria-hidden="true">BL</span>
+    <span class="me-name">Beatryz</span>
+    <a class="out" href="index.html" aria-label="Sair"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg></i></a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">Ebooks e cursos para quem está começando</h1>
+      <p>Conteúdo direto ao ponto, feito para você aprender no seu ritmo.</p>
+      <a class="btn" href="#catalogo">Ver ebooks</a>
     </div>
+  </section>
 
-    <nav class="nav" aria-label="Principal">
-      <a class="on" href="#" aria-current="page"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></i>Início</a>
-      <a href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2V4zM9 4v9l2-1.5 2 1.5V4"/></svg></i>Grade curricular</a>
-      <a href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i>Histórico</a>
-      <a href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></i>Meu perfil</a>
-    </nav>
+  <div class="head" id="catalogo">
+    <h2>Biblioteca</h2>
+    <div class="chips" role="group" aria-label="Filtrar por tipo">
+      <button class="chip" type="button" aria-pressed="true">Todos</button>
+      <button class="chip" type="button" aria-pressed="false">Ebooks</button>
+      <button class="chip" type="button" aria-pressed="false">Cursos</button>
+      <button class="chip" type="button" aria-pressed="false">Gratuitos</button>
+    </div>
+  </div>
 
-    <div class="me">
-      <span class="avatar" aria-hidden="true">BL</span>
-      <div class="me-info">
-        <strong>Aluno</strong>
-        <small>aluno@email.com</small>
+  <div class="grid">
+
+    <article class="book">
+      <a class="cover c1" href="#" aria-label="Primeiros passos em HTML e CSS">
+        <span class="tag">Ebook</span>
+        <strong>Primeiros passos em HTML e CSS</strong>
+      </a>
+      <div class="info">
+        <h3>Primeiros passos em HTML e CSS</h3>
+        <p>Monte sua primeira página do zero, sem pular etapas.</p>
       </div>
-      <a class="out" href="index.html" aria-label="Sair"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg></i></a>
-    </div>
-  </aside>
-
-  <main class="content">
-    <header class="top">
-      <h1>Olá, Aluno</h1>
-      <p>Sua conta está pronta. Veja o que acontece hoje.</p>
-    </header>
-
-    <section class="next" aria-labelledby="next-title">
-      <div class="next-text">
-        <p class="next-sub">Próxima aula</p>
-        <h2 id="next-title">Banco de Dados</h2>
-        <p>Hoje, às 19h, sala 204</p>
-        <a class="btn" href="#">Ver detalhes</a>
+      <div class="foot">
+        <span class="price">Gratuito</span>
+        <a class="btn sm" href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></i>Baixar</a>
       </div>
-    </section>
+    </article>
 
-    <div class="cols">
-      <section aria-labelledby="grade-title">
-        <h2 id="grade-title">Grade curricular</h2>
-        <ul class="rows">
-          <li>
-            <div class="row-info"><strong>Desenvolvimento Web</strong><small>Prof. Silva, 60 h</small></div>
-            <div class="progress"><div class="bar"><span style="width:72%"></span></div><b>72%</b></div>
-          </li>
-          <li>
-            <div class="row-info"><strong>Banco de Dados</strong><small>Prof. Costa, 60 h</small></div>
-            <div class="progress"><div class="bar"><span style="width:55%"></span></div><b>55%</b></div>
-          </li>
-          <li>
-            <div class="row-info"><strong>Algoritmos</strong><small>Prof. Lima, 80 h</small></div>
-            <div class="progress"><div class="bar"><span style="width:90%"></span></div><b>90%</b></div>
-          </li>
-          <li>
-            <div class="row-info"><strong>Engenharia de Software</strong><small>Prof. Souza, 60 h</small></div>
-            <div class="progress"><div class="bar"><span style="width:30%"></span></div><b>30%</b></div>
-          </li>
-        </ul>
-      </section>
+    <article class="book">
+      <a class="cover c2" href="#" aria-label="JavaScript sem medo">
+        <span class="tag">Ebook</span>
+        <strong>JavaScript sem medo</strong>
+      </a>
+      <div class="info">
+        <h3>JavaScript sem medo</h3>
+        <p>Variáveis, funções e eventos explicados com exemplos curtos.</p>
+      </div>
+      <div class="foot">
+        <span class="price">R$ 29</span>
+        <a class="btn sm" href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></i>Baixar</a>
+      </div>
+    </article>
 
-      <section aria-labelledby="avisos-title">
-        <h2 id="avisos-title">Avisos</h2>
-        <ul class="notes">
-          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></i><div><strong>Entrega do trabalho final</strong><small>Desenvolvimento Web, sexta-feira</small></div></li>
-          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></i><div><strong>Novo material disponível</strong><small>Banco de Dados, aula 8</small></div></li>
-          <li><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l8 4V6L7 10H4zM18 9a4 4 0 0 1 0 6"/></svg></i><div><strong>Calendário de provas publicado</strong><small>Secretaria acadêmica</small></div></li>
-        </ul>
-      </section>
-    </div>
-  </main>
+    <article class="book">
+      <a class="cover c3" href="#" aria-label="PHP e banco de dados na prática">
+        <span class="tag">Curso</span>
+        <strong>PHP e banco de dados na prática</strong>
+      </a>
+      <div class="info">
+        <h3>PHP e banco de dados na prática</h3>
+        <p>Conecte o formulário ao banco e grave dados com segurança.</p>
+      </div>
+      <div class="foot">
+        <span class="price">R$ 89</span>
+        <a class="btn sm" href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></i>Assistir</a>
+      </div>
+    </article>
 
-</div>
+    <article class="book">
+      <a class="cover c2" href="#" aria-label="Guia de SQL para iniciantes">
+        <span class="tag">Ebook</span>
+        <strong>Guia de SQL para iniciantes</strong>
+      </a>
+      <div class="info">
+        <h3>Guia de SQL para iniciantes</h3>
+        <p>Crie tabelas, insira e consulte dados passo a passo.</p>
+      </div>
+      <div class="foot">
+        <span class="price">R$ 19</span>
+        <a class="btn sm" href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></i>Baixar</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <a class="cover c3" href="#" aria-label="Projeto completo: sistema de cadastro">
+        <span class="tag">Curso</span>
+        <strong>Projeto completo: sistema de cadastro</strong>
+      </a>
+      <div class="info">
+        <h3>Projeto completo: sistema de cadastro</h3>
+        <p>Do formulário ao login, construindo tudo em conjunto.</p>
+      </div>
+      <div class="foot">
+        <span class="price">R$ 129</span>
+        <a class="btn sm" href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></i>Assistir</a>
+      </div>
+    </article>
+
+    <article class="book">
+      <a class="cover c1" href="#" aria-label="Git e GitHub do zero">
+        <span class="tag">Ebook</span>
+        <strong>Git e GitHub do zero</strong>
+      </a>
+      <div class="info">
+        <h3>Git e GitHub do zero</h3>
+        <p>Versione seu código e publique seus projetos.</p>
+      </div>
+      <div class="foot">
+        <span class="price">Gratuito</span>
+        <a class="btn sm" href="#"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></i>Baixar</a>
+      </div>
+    </article>
+
+  </div>
+</main>
+
 </body>
 </html>
