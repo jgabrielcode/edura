@@ -1,4 +1,4 @@
-# sistema_de_cadastro
+# edura
 Projeto acadêmico de um Sistema de Cadastro Web
 
 Projeto prático desenvolvido para a disciplina de **Desenvolvimento Web**. 
