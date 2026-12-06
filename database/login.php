@@ -1,11 +1,14 @@
 <?php 
 header('content-Type: application/json');
+
+    $emailDigitado = trim($_POST['email'] ?? '');
+    $emailMinusculo = strtolower($emailDigitado);
+    $senhaDigitada = $_POST['senha'] ?? '';
+
 require_once "conexao.php";
 
-$emailDigitado = $_POST['email'] ?? '';
-$senhaDigitada = $_POST['senha'] ?? '';
 
-    if(empty($emailDigitado) || empty($senhaDigitada)){
+    if(empty($emailMinusculo) || empty($senhaDigitada)){
         http_response_code(400);
         echo json_encode(["ok" => false]);
         exit;
@@ -16,7 +19,7 @@ $senhaDigitada = $_POST['senha'] ?? '';
             "SELECT id,nome,senha FROM cadastros WHERE email = :email"
         );                                      
         $stmt->execute([
-            ':email'   => $emailDigitado,
+            ':email'   => $emailMinusculo,
         ]);
 
         $usuario = $stmt->fetch(PDO::FETCH_ASSOC);

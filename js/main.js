@@ -5,7 +5,7 @@ const EMAIL = document.querySelector("#email");
 const CELULAR = document.querySelector("#celular");
 const SENHA = document.querySelector("#senha");
 const CONF_SENHA = document.querySelector("#confirma")
-const BTN_PRIMARY = document.querySelector(".btn-primary")
+const BTN_CADASTRO = FORM.querySelector(".btn-primary");
 const MESSAGE = document.querySelector("#msg-error")
 const list = document.querySelectorAll(".bars span")
 
@@ -104,19 +104,19 @@ CELULAR.addEventListener("input", ()=>{
 
 //Campo de envio do form
 // Texto original do botão, guardado uma vez para poder restaurar
-const TEXTO_BOTAO = BTN_PRIMARY.textContent;
+const TEXTO_BOTAO_CADASTRO = BTN_CADASTRO.textContent;
 
-const restaurarBotao = () => {
-    BTN_PRIMARY.disabled = false;
-    BTN_PRIMARY.classList.remove("loading", "erro");
-    BTN_PRIMARY.textContent = TEXTO_BOTAO;
+const restaurarBotao = (botao, textoOriginal) => {
+    botao.disabled = false;
+    botao.classList.remove("loading", "erro");
+    botao.textContent = textoOriginal;
 };
 
-const mostrarErroBotao = () => {
-    BTN_PRIMARY.classList.remove("loading");
-    BTN_PRIMARY.classList.add("erro");
-    BTN_PRIMARY.textContent = "Não foi possível cadastrar";
-    setTimeout(restaurarBotao, 2000);
+const mostrarErroBotao = (botao, textoOriginal) => {
+    botao.classList.remove("loading");
+    botao.classList.add("erro");
+    botao.textContent = "Não foi possível cadastrar/logar";
+    setTimeout(() => restaurarBotao(botao, textoOriginal), 2000);
 };
 
 // Campo de envio do form
@@ -134,9 +134,9 @@ FORM.addEventListener("submit", async (e) => {
     }
 
     // Estado "cadastrando": trava o botão (evita clique duplo)
-    BTN_PRIMARY.disabled = true;
-    BTN_PRIMARY.classList.add("loading");
-    BTN_PRIMARY.textContent = "Cadastrando...";
+    BTN_CADASTRO.disabled = true;
+    BTN_CADASTRO.classList.add("loading");
+    BTN_CADASTRO.textContent = "Cadastrando...";
 
     const dados = new FormData(FORM);
 
@@ -148,17 +148,17 @@ FORM.addEventListener("submit", async (e) => {
         const resultado = await resposta.json();
 
         if (resultado.ok) {
-            BTN_PRIMARY.classList.remove("loading");
-            BTN_PRIMARY.classList.add("sucesso");
-            BTN_PRIMARY.textContent = "Cadastrado!";
+            BTN_CADASTRO.classList.remove("loading");
+            BTN_CADASTRO.classList.add("sucesso");
+            BTN_CADASTRO.textContent = "Cadastrado!";
             setTimeout(() => {
                 window.location.href = "./home.html";
             }, 1200);
         } else {
-            mostrarErroBotao();
+            mostrarErroBotao(BTN_CADASTRO, TEXTO_BOTAO_CADASTRO);
         }
     } catch (erro) {
-        mostrarErroBotao();
+        mostrarErroBotao(BTN_CADASTRO, TEXTO_BOTAO_CADASTRO);
     }
 });
 
@@ -202,9 +202,32 @@ window.addEventListener("hashchange", () => {
 });
 aplicarHash();
 
-// PROVISÓRIO: o login ainda não tem login.php.
-// Sem isso, o envio mandaria e-mail e senha para a URL da página.
-document.querySelector("#form-login").addEventListener("submit", (e) => {
+
+const FORM_LOGIN = document.querySelector("#form-login");
+const BTN_LOGIN = FORM_LOGIN.querySelector(".btn-primary");
+const TEXTO_BOTAO_LOGIN = BTN_LOGIN.textContent;
+
+FORM_LOGIN.addEventListener("submit", async (e) => {
     e.preventDefault();
-    alert("Login ainda não conectado ao servidor.");
+    const dados = new FormData(FORM_LOGIN);
+    try {
+        const resposta = await fetch("./database/login.php", {
+            method: "POST",
+            body: dados
+        });
+        const resultado = await resposta.json();
+
+        if (resultado.ok) {
+            BTN_LOGIN.classList.remove("loading");
+            BTN_LOGIN.classList.add("sucesso");
+            BTN_LOGIN.textContent = "Login feito com sucesso!";
+            setTimeout(() => {
+                window.location.href = "./home.html";
+            }, 1200);
+        } else {
+            mostrarErroBotao(BTN_LOGIN, TEXTO_BOTAO_LOGIN);
+        }
+    } catch (erro) {
+        mostrarErroBotao(BTN_LOGIN, TEXTO_BOTAO_LOGIN);
+    }
 });

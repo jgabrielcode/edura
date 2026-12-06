@@ -15,17 +15,19 @@ function falha($codigo){
     $nome = trim($_POST['nome'] ?? '');
     $sobrenome = trim($_POST['sobrenome'] ?? '');
     $email = trim($_POST['email'] ?? '');
+    $emailMinusculo = strtolower($email);
     $telefone = preg_replace('/\D/', '',$_POST['telefone'] ?? '');
     $psw = $_POST['senha'] ?? '';
     
 
     if( $nome === '' || mb_strlen($nome) > 50)      {falha("nome_invalido"); }
     if( $sobrenome === '' || mb_strlen($sobrenome) > 50) {falha("sobrenome_invalido"); }
-    if( !filter_var($email, FILTER_VALIDATE_EMAIL)) {falha("email_invalido"); }
+    if( !filter_var($emailMinusculo, FILTER_VALIDATE_EMAIL)) {falha("email_invalido"); }
     if(!preg_match('/^\d{10,11}$/', $telefone))      {falha("telefone_invalido");}
     if(strlen($psw) < 8) {falha("senha_invalido");}
 
     $embaralhado = password_hash($psw, PASSWORD_DEFAULT);
+
 require_once "conexao.php"; 
 
 
@@ -36,7 +38,7 @@ require_once "conexao.php";
         $stmt->execute([
             ':nome' => $nome,              
             ':sobrenome' => $sobrenome,
-            ':email'   => $email,
+            ':email'   => $emailMinusculo,
             ':telefone' => $telefone,
             ':embaralhado' => $embaralhado
         ]);
